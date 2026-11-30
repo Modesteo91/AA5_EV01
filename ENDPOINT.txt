@@ -1,0 +1,22 @@
+ENDPOINTS DE LA API - Servicio Web de Registro e Inicio de Sesion (AA5_EV02)
+Aprendiz: Alejandro Sepulveda Ardila - Ficha 3336915
+
+Base URL (local): http://127.0.0.1:5000
+
+1) Registro de usuario
+   Metodo : POST
+   URL    : http://127.0.0.1:5000/registro
+   Headers: Content-Type: application/json
+   Body   : {"usuario": "alejandro", "contrasena": "Clave123"}
+   Respuesta esperada: 200/201 -> usuario registrado
+
+2) Inicio de sesion (login)
+   Metodo : POST
+   URL    : http://127.0.0.1:5000/login
+   Headers: Content-Type: application/json
+   Body   : {"usuario": "alejandro", "contrasena": "Clave123"}
+   Respuesta esperada: 200 -> "Autenticacion satisfactoria"
+   Credenciales incorrectas: 401 -> "Error en la autenticacion"
+
+NOTA: Verifica que las rutas (/registro, /login) y los nombres de los campos
+coincidan con los de tu app.py. Si son diferentes, corrige este archivo.

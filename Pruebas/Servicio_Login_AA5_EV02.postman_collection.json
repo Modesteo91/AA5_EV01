@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Servicio Web Login - AA5_EV02",
+    "description": "Pruebas de la API de registro e inicio de sesion (Python/Flask). Ajusta la variable base_url si tu servidor corre en otro puerto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:5000" }
+  ],
+  "item": [
+    {
+      "name": "1. Registro de usuario - exitoso",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Codigo 200 o 201', function () { pm.expect([200, 201]).to.include(pm.response.code); });",
+        "pm.test('Responde JSON', function () { pm.response.to.be.json; });"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"alejandro\",\n  \"contrasena\": \"Clave123\"\n}" },
+        "url": { "raw": "{{base_url}}/registro", "host": ["{{base_url}}"], "path": ["registro"] }
+      }
+    },
+    {
+      "name": "2. Registro de usuario - duplicado",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Rechaza usuario repetido (400 o 409)', function () { pm.expect([400, 409]).to.include(pm.response.code); });"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"alejandro\",\n  \"contrasena\": \"Clave123\"\n}" },
+        "url": { "raw": "{{base_url}}/registro", "host": ["{{base_url}}"], "path": ["registro"] }
+      }
+    },
+    {
+      "name": "3. Login - autenticacion satisfactoria",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('Mensaje de autenticacion satisfactoria', function () { pm.expect(pm.response.text().toLowerCase()).to.include('satisfactoria'); });"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"alejandro\",\n  \"contrasena\": \"Clave123\"\n}" },
+        "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }
+      }
+    },
+    {
+      "name": "4. Login - contrasena incorrecta",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Codigo 401', function () { pm.response.to.have.status(401); });",
+        "pm.test('Mensaje de error en la autenticacion', function () { pm.expect(pm.response.text().toLowerCase()).to.include('error'); });"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"alejandro\",\n  \"contrasena\": \"ClaveMala\"\n}" },
+        "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }
+      }
+    },
+    {
+      "name": "5. Login - usuario inexistente",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Codigo 401', function () { pm.response.to.have.status(401); });"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"noexiste\",\n  \"contrasena\": \"Clave123\"\n}" },
+        "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }
+      }
+    },
+    {
+      "name": "6. Login - campos vacios",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Codigo 400 o 401', function () { pm.expect([400, 401]).to.include(pm.response.code); });"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"\",\n  \"contrasena\": \"\"\n}" },
+        "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }
+      }
+    }
+  ]
+}
